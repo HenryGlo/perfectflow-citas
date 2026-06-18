@@ -673,6 +673,42 @@ strong { color: var(--ink); font-weight: 600; }
 .pricing__foot { text-align: center; margin-top: 28px; color: var(--body); }
 .pricing__foot a { color: var(--blue); font-weight: 600; }
 
+/* ── FAQ ── */
+.faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.faq__item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 4px 24px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.faq__item[open] { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+.faq__q {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 1.06rem;
+  padding: 18px 36px 18px 0;
+  position: relative;
+  line-height: 1.4;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--blue);
+  line-height: 1;
+  transition: transform .25s var(--ease);
+}
+.faq__item[open] .faq__q::after { transform: translateY(-50%) rotate(45deg); }
+.faq__a { color: var(--body); padding: 0 36px 20px 0; }
+
 /* ── Responsive componentes citas ── */
 @media (max-width: 920px) {
   .pains, .steps { grid-template-columns: 1fr; }

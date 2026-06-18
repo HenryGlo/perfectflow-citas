@@ -65,11 +65,7 @@
     }
   }
 
-  /* ─── Toggle de precios mensual/anual ─── */
-  const switchEl = document.getElementById('priceSwitch');
-  const opts = document.querySelectorAll('.price-toggle__opt');
-  const amounts = document.querySelectorAll('.plan__amount');
-
+  /* ─── Animación de números ─── */
   function animateNumber(el, from, to, suffix, prefix) {
     const dur = 600, start = performance.now();
     const sfx = suffix || '', pre = prefix || '';
@@ -82,19 +78,13 @@
     requestAnimationFrame(step);
   }
 
-  function setCycle(cycle) {
-    const year = cycle === 'year';
-    switchEl.classList.toggle('year', year);
-    opts.forEach((o) => o.classList.toggle('is-active', o.dataset.cycle === cycle));
-    amounts.forEach((a) => {
-      const target = year ? a.dataset.year : a.dataset.month;
-      if (target != null) animateNumber(a, parseInt(a.textContent, 10) || 0, parseInt(target, 10));
+  /* ─── FAQ: solo una respuesta abierta a la vez ─── */
+  const faqItems = document.querySelectorAll('.faq__item');
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) faqItems.forEach((o) => { if (o !== item) o.open = false; });
     });
-  }
-  if (switchEl) {
-    switchEl.addEventListener('click', () => setCycle(switchEl.classList.contains('year') ? 'month' : 'year'));
-    opts.forEach((o) => o.addEventListener('click', () => setCycle(o.dataset.cycle)));
-  }
+  });
 
   /* ─── Contadores de stats (prefijo + sufijo) ─── */
   const stats = document.querySelectorAll('.stat__num');
